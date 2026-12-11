@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- Color Strip -->
+        <View
+            android:id="@+id/colorStrip"
+            android:layout_width="5dp"
+            android:layout_height="match_parent"
+            android:background="#1BAB74"/>
+
+        <!-- Content -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <!-- Top row: emoji + desc + amount -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="6dp">
+
+                <TextView android:id="@+id/tvCategoryEmoji"
+                    android:layout_width="32dp" android:layout_height="32dp"
+                    android:gravity="center" android:textSize="18sp"
+                    android:background="@drawable/bg_place_icon"
+                    android:layout_marginEnd="10dp"/>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/tvDescription"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Description" android:textSize="15sp"
+                        android:textStyle="bold" android:textColor="#0B1120"
+                        android:singleLine="true" android:ellipsize="end"/>
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginTop="2dp">
+                        <TextView android:id="@+id/tvDate"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="01 Jan" android:textSize="11sp" android:textColor="#8592A3"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text=" · " android:textSize="11sp" android:textColor="#8592A3"/>
+                        <TextView android:id="@+id/tvPaidBy"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Paid by Rahul" android:textSize="11sp" android:textColor="#8592A3"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="end">
+                    <TextView android:id="@+id/tvAmount"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="₹500" android:textSize="17sp"
+                        android:textStyle="bold" android:textColor="#0B1120"/>
+                    <TextView android:id="@+id/tvSplitType"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Equal" android:textSize="10sp"
+                        android:textColor="#1BAB74" android:textStyle="bold"
+                        android:background="@drawable/bg_chip_success"
+                        android:paddingHorizontal="6dp" android:paddingVertical="2dp"
+                        android:layout_marginTop="3dp"/>
+                    <TextView android:id="@+id/tvSettlementBadge"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="SETTLED" android:textSize="9sp"
+                        android:textColor="#3B82F6" android:textStyle="bold"
+                        android:background="@drawable/bg_chip_info"
+                        android:paddingHorizontal="6dp" android:paddingVertical="2dp"
+                        android:layout_marginTop="3dp"
+                        android:visibility="gone"/>
+                </LinearLayout>
+
+                <ImageButton android:id="@+id/btnMore"
+                    android:layout_width="28dp" android:layout_height="28dp"
+                    android:src="@android:drawable/ic_menu_more"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:tint="#8592A3"
+                    android:layout_marginStart="4dp"/>
+            </LinearLayout>
+
+            <!-- Splits Preview -->
+            <TextView android:id="@+id/tvSplitsPreview"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Split preview"
+                android:textSize="12sp" android:textColor="#3D4A5C"
+                android:fontFamily="monospace"
+                android:background="@drawable/bg_result_box"
+                android:padding="8dp" android:layout_marginBottom="6dp"/>
+
+            <!-- Tags -->
+            <TextView android:id="@+id/tvTags"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="11sp" android:textColor="#534AB7"
+                android:visibility="gone"/>
+
+            <!-- Notes -->
+            <TextView android:id="@+id/tvNotes"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="11sp" android:textColor="#8592A3"
+                android:fontFamily="sans-serif-light"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

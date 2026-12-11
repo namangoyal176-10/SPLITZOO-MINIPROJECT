@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SplitZoo</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_places">Places</string>
+    <string name="nav_wallet">Wallet</string>
+    <string name="nav_currency">Currency</string>
+</resources>

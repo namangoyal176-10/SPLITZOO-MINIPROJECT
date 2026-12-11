@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="green">#1BAB74</color>
+    <color name="green_dark">#0D7A52</color>
+    <color name="green_light">#E3F9EF</color>
+    <color name="red">#E63946</color>
+    <color name="amber">#F4A22D</color>
+    <color name="blue">#3B82F6</color>
+    <color name="ink">#0B1120</color>
+    <color name="ink2">#3D4A5C</color>
+    <color name="ink3">#8592A3</color>
+    <color name="surface">#F4F7FB</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="border">#E4EAF2</color>
+    <color name="colorPrimary">#1BAB74</color>
+    <color name="colorPrimaryVariant">#0D7A52</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorSecondary">#534AB7</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorSurface">#F4F7FB</color>
+    <color name="colorOnSurface">#0B1120</color>
+    <color name="colorBackground">#F4F7FB</color>
+    <color name="colorOnBackground">#0B1120</color>
+    <color name="colorError">#E63946</color>
+    <color name="colorOnError">#FFFFFF</color>
+</resources>

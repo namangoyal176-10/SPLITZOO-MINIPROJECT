@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:paddingBottom="36dp">
+
+        <!-- Handle -->
+        <View android:layout_width="36dp" android:layout_height="4dp"
+            android:background="#CDD5E0" android:layout_gravity="center"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Add Money" android:textSize="18sp" android:textStyle="bold"
+            android:textColor="#0B1120" android:layout_marginBottom="4dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Wallet mein paisa add karo"
+            android:textSize="13sp" android:textColor="#8592A3" android:layout_marginBottom="20dp"/>
+
+        <!-- Amount Field -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="AMOUNT" android:textSize="11sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="₹" android:textSize="22sp" android:textStyle="bold"
+                android:textColor="#8592A3" android:layout_gravity="center_vertical|start"
+                android:layout_marginStart="14dp"/>
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etAmount"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:inputType="numberDecimal"
+                android:paddingStart="38dp"
+                android:paddingEnd="14dp"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_input"
+                android:hint="0"/>
+        </FrameLayout>
+
+        <!-- Note Field -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="NOTE (OPTIONAL)" android:textSize="11sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etNote"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="e.g. Monthly savings"
+            android:paddingHorizontal="14dp"
+            android:background="@drawable/bg_input"
+            android:layout_marginBottom="14dp"/>
+
+        <!-- Method Tabs -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="PAYMENT METHOD" android:textSize="11sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="10dp"/>
+
+        <!-- UPI Apps -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="14dp">
+
+            <LinearLayout android:id="@+id/btnGpay" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="center"
+                android:padding="10dp" android:background="@drawable/bg_upi_app_selected"
+                android:layout_marginEnd="6dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🟢" android:textSize="24sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="GPay" android:textSize="10sp" android:textStyle="bold"
+                    android:textColor="#3D4A5C" android:layout_marginTop="4dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btnPhonepe" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="center"
+                android:padding="10dp" android:background="@drawable/bg_upi_app"
+                android:layout_marginHorizontal="3dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🟣" android:textSize="24sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="PhonePe" android:textSize="10sp" android:textStyle="bold"
+                    android:textColor="#3D4A5C" android:layout_marginTop="4dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btnPaytm" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="center"
+                android:padding="10dp" android:background="@drawable/bg_upi_app"
+                android:layout_marginHorizontal="3dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🔵" android:textSize="24sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Paytm" android:textSize="10sp" android:textStyle="bold"
+                    android:textColor="#3D4A5C" android:layout_marginTop="4dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/btnBhim" android:layout_width="0dp"
+                android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="center"
+                android:padding="10dp" android:background="@drawable/bg_upi_app"
+                android:layout_marginStart="6dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🇮🇳" android:textSize="24sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="BHIM" android:textSize="10sp" android:textStyle="bold"
+                    android:textColor="#3D4A5C" android:layout_marginTop="4dp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Confirm Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddConfirm"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Add Money to Wallet"
+            android:textSize="15sp"
+            app:backgroundTint="#1BAB74"
+            app:cornerRadius="14dp"/>
+
+    </LinearLayout>
+</ScrollView>

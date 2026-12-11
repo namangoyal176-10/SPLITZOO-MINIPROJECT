@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="14dp">
+        <TextView android:layout_width="28dp" android:layout_height="28dp"
+            android:text="1" android:gravity="center" android:textStyle="bold"
+            android:textColor="#FFFFFF" android:textSize="13sp"
+            android:background="@drawable/bg_step_circle"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Bill scan karo" android:textStyle="bold" android:textSize="13sp" android:textColor="#0B1120"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Camera se bill ka photo lo — total auto detect hoga"
+                android:textSize="12sp" android:textColor="#8592A3" android:layout_marginTop="2dp"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="14dp">
+        <TextView android:layout_width="28dp" android:layout_height="28dp"
+            android:text="2" android:gravity="center" android:textStyle="bold"
+            android:textColor="#FFFFFF" android:textSize="13sp"
+            android:background="@drawable/bg_step_circle"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Friends mein split karo" android:textStyle="bold" android:textSize="13sp" android:textColor="#0B1120"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Amount equally ya custom ratio mein divide karo"
+                android:textSize="12sp" android:textColor="#8592A3" android:layout_marginTop="2dp"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="28dp" android:layout_height="28dp"
+            android:text="3" android:gravity="center" android:textStyle="bold"
+            android:textColor="#FFFFFF" android:textSize="13sp"
+            android:background="@drawable/bg_step_circle"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Wallet se settle karo" android:textStyle="bold" android:textSize="13sp" android:textColor="#0B1120"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="In-app UPI wallet se instantly pay karo"
+                android:textSize="12sp" android:textColor="#8592A3" android:layout_marginTop="2dp"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

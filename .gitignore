@@ -1,0 +1,18 @@
+# Gradle & Android
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+*.keystore
+*.jks
+
+# Node.js backend
+node_modules/
+backend/node_modules/
+.env
+.env.*
+
+# macOS
+.DS_Store

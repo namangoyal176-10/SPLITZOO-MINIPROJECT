@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:paddingBottom="36dp">
+
+    <View android:layout_width="36dp" android:layout_height="4dp"
+        android:background="#CDD5E0" android:layout_gravity="center"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="My QR Code" android:textSize="18sp" android:textStyle="bold"
+        android:textColor="#0B1120" android:layout_marginBottom="4dp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Share karo taki log tumhe pay kar sakein"
+        android:textSize="13sp" android:textColor="#8592A3" android:layout_marginBottom="20dp"/>
+
+    <!-- QR Display -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center" android:layout_marginBottom="16dp">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="180dp" android:layout_height="180dp"
+            android:layout_marginBottom="14dp"
+            app:cardCornerRadius="16dp" app:cardElevation="4dp" app:cardBackgroundColor="#FFFFFF">
+            <ImageView
+                android:id="@+id/ivQrCode"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp"
+                android:scaleType="fitCenter"/>
+        </androidx.cardview.widget.CardView>
+
+        <TextView android:id="@+id/tvMyUpiDisplay"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="me@oksbi" android:textSize="16sp" android:textStyle="bold"
+            android:textColor="#0B1120" android:layout_marginBottom="4dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="UPI ID" android:textSize="12sp" android:textColor="#8592A3"/>
+    </LinearLayout>
+
+    <!-- UPI ID Input -->
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="APNA UPI ID DAALO" android:textSize="11sp" android:textStyle="bold"
+        android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/etMyUpi"
+        android:layout_width="match_parent" android:layout_height="50dp"
+        android:hint="yourname@upi" android:paddingHorizontal="14dp"
+        android:background="@drawable/bg_input" android:layout_marginBottom="12dp"
+        android:text="me@oksbi"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnGenerateQr"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:text="🔄 Generate QR" android:textSize="14sp"
+        app:backgroundTint="#FFFFFF" android:textColor="#1BAB74"
+        app:strokeColor="#1BAB74" app:strokeWidth="1.5dp"
+        app:cornerRadius="12dp" android:layout_marginBottom="10dp"/>
+
+    <!-- Share Buttons Row -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCopyUpi"
+            android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+            android:text="📋 Copy UPI" android:textSize="14sp"
+            app:backgroundTint="#E3F9EF" android:textColor="#0D7A52"
+            app:cornerRadius="12dp" android:layout_marginEnd="6dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShareUpi"
+            android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+            android:text="↗ Share" android:textSize="14sp"
+            app:backgroundTint="#1BAB74" android:textColor="#FFFFFF"
+            app:cornerRadius="12dp" android:layout_marginStart="6dp"/>
+    </LinearLayout>
+
+</LinearLayout>

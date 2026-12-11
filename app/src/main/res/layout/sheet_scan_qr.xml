@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:paddingBottom="36dp">
+
+        <View android:layout_width="36dp" android:layout_height="4dp"
+            android:background="#CDD5E0" android:layout_gravity="center"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Scan &amp; Pay" android:textSize="18sp" android:textStyle="bold"
+            android:textColor="#0B1120" android:layout_marginBottom="4dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="UPI QR code scan karo aur seedha pay karo"
+            android:textSize="13sp" android:textColor="#8592A3" android:layout_marginBottom="16dp"/>
+
+        <!-- QR Viewport -->
+        <FrameLayout android:layout_width="match_parent" android:layout_height="200dp"
+            android:background="#0B1120" android:layout_marginBottom="14dp">
+            <LinearLayout android:id="@+id/qrPlaceholder"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="vertical" android:gravity="center">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="▦" android:textSize="56sp" android:textColor="#66FFFFFF"
+                    android:alpha="0.4"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Camera se QR scan karo" android:textSize="13sp"
+                    android:textColor="#66FFFFFF" android:layout_marginTop="10dp"/>
+            </LinearLayout>
+            <TextView android:id="@+id/tvScanHint"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="QR ke saamne camera le jaao"
+                android:textSize="12sp" android:textColor="#AAFFFFFF"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="8dp"/>
+        </FrameLayout>
+
+        <!-- Start Scan Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStartScan"
+            android:layout_width="match_parent" android:layout_height="46dp"
+            android:text="📷 Start Camera" android:textSize="14sp"
+            app:backgroundTint="#FFFFFF" android:textColor="#1BAB74"
+            app:strokeColor="#1BAB74" app:strokeWidth="1.5dp"
+            app:cornerRadius="12dp" android:layout_marginBottom="16dp"/>
+
+        <!-- OR divider -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"
+                android:background="#E4EAF2"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text=" OR " android:textSize="12sp" android:textColor="#8592A3"/>
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"
+                android:background="#E4EAF2"/>
+        </LinearLayout>
+
+        <!-- UPI ID Input -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="UPI ID (Merchant / Friend)" android:textSize="11sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etScanUpiId"
+            android:layout_width="match_parent" android:layout_height="50dp"
+            android:hint="merchant@upi" android:paddingHorizontal="14dp"
+            android:background="@drawable/bg_input" android:layout_marginBottom="10dp"
+            android:inputType="text"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="NAME" android:textSize="11sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etScanName"
+            android:layout_width="match_parent" android:layout_height="50dp"
+            android:hint="Merchant / Friend ka naam" android:paddingHorizontal="14dp"
+            android:background="@drawable/bg_input" android:layout_marginBottom="10dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="AMOUNT" android:textSize="11sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="₹" android:textSize="20sp" android:textStyle="bold"
+                android:textColor="#8592A3" android:layout_gravity="center_vertical|start"
+                android:layout_marginStart="14dp"/>
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etScanAmt"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:inputType="numberDecimal" android:paddingStart="36dp"
+                android:paddingEnd="14dp" android:textSize="24sp" android:textStyle="bold"
+                android:background="@drawable/bg_input" android:hint="0"/>
+        </FrameLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="REMARK" android:textSize="11sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etScanRemark"
+            android:layout_width="match_parent" android:layout_height="50dp"
+            android:hint="e.g. Dinner payment" android:paddingHorizontal="14dp"
+            android:background="@drawable/bg_input" android:layout_marginBottom="16dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPayNow"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:text="⬆ Pay Now via UPI" android:textSize="15sp"
+            app:backgroundTint="#1BAB74" app:cornerRadius="14dp"/>
+
+    </LinearLayout>
+</ScrollView>

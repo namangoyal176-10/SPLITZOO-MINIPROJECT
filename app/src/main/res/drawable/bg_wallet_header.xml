@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_wallet_header.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:startColor="#1BAB74" android:endColor="#0D7A52"
+        android:angle="135"/>
+</shape>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F7FB"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="💱 Currency Converter" android:textSize="20sp" android:textStyle="bold"
+            android:textColor="#0B1120" android:layout_marginBottom="4dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Live exchange rates — 14 currencies"
+            android:textSize="13sp" android:textColor="#8592A3" android:layout_marginBottom="14dp"/>
+
+        <!-- Rate Badge -->
+        <TextView android:id="@+id/tvRateBadge"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Rates fetch ho rahi hain..."
+            android:textSize="13sp" android:textColor="#0D7A52" android:textStyle="bold"
+            android:background="@drawable/bg_result_box"
+            android:padding="12dp" android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Converter Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="16dp" app:cardElevation="2dp" app:cardBackgroundColor="#FFFFFF">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="18dp">
+
+                <!-- From / To Row -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="FROM" android:textSize="11sp" android:textStyle="bold"
+                            android:textColor="#8592A3" android:letterSpacing="0.05"
+                            android:layout_marginBottom="6dp"/>
+                        <Spinner android:id="@+id/spinnerFrom"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:background="@drawable/bg_input"
+                            android:paddingHorizontal="12dp"/>
+                    </LinearLayout>
+
+                    <!-- Swap Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSwap"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="44dp" android:layout_height="44dp"
+                        android:text="⇄" android:textSize="18sp" android:textColor="#1BAB74"
+                        app:backgroundTint="#E3F9EF" app:cornerRadius="22dp"
+                        android:layout_marginHorizontal="10dp" android:layout_marginTop="20dp"/>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="TO" android:textSize="11sp" android:textStyle="bold"
+                            android:textColor="#8592A3" android:letterSpacing="0.05"
+                            android:layout_marginBottom="6dp"/>
+                        <Spinner android:id="@+id/spinnerTo"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:background="@drawable/bg_input"
+                            android:paddingHorizontal="12dp"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Amount Input -->
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="AMOUNT" android:textSize="11sp" android:textStyle="bold"
+                    android:textColor="#8592A3" android:letterSpacing="0.05"
+                    android:layout_marginBottom="6dp"/>
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etAmount"
+                    android:layout_width="match_parent" android:layout_height="54dp"
+                    android:inputType="numberDecimal" android:hint="1000"
+                    android:textSize="18sp" android:paddingHorizontal="14dp"
+                    android:background="@drawable/bg_input"
+                    android:layout_marginBottom="14dp"/>
+
+                <!-- Convert Button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnConvert"
+                    android:layout_width="match_parent" android:layout_height="50dp"
+                    android:text="Convert" android:textSize="15sp"
+                    app:backgroundTint="#1BAB74" app:cornerRadius="12dp"/>
+
+                <!-- Result -->
+                <TextView android:id="@+id/tvConvertResult"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Result here"
+                    android:textSize="28sp" android:textStyle="bold"
+                    android:textColor="#0D7A52" android:gravity="center"
+                    android:background="@drawable/bg_result_box"
+                    android:padding="16dp" android:layout_marginTop="14dp"
+                    android:visibility="gone"/>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Quick Rates Card -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="QUICK RATES (1 INR)"
+            android:textSize="12sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.07"
+            android:layout_marginBottom="10dp"/>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="16dp" app:cardElevation="2dp" app:cardBackgroundColor="#FFFFFF">
+            <TextView
+                android:id="@+id/tvQuickRates"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Loading..."
+                android:textSize="13sp"
+                android:textColor="#3D4A5C"
+                android:fontFamily="monospace"
+                android:lineSpacingMultiplier="2.0"
+                android:padding="18dp"/>
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:paddingBottom="40dp">
+
+        <View android:layout_width="36dp" android:layout_height="4dp"
+            android:background="#CDD5E0" android:layout_gravity="center"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView android:id="@+id/tvSheetTitle"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Add Expense" android:textSize="20sp" android:textStyle="bold"
+            android:textColor="#0B1120" android:layout_marginBottom="4dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Expense details fill karo"
+            android:textSize="13sp" android:textColor="#8592A3" android:layout_marginBottom="20dp"/>
+
+        <!-- Description -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="DESCRIPTION *" android:textSize="11sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etDescription"
+            android:layout_width="match_parent" android:layout_height="50dp"
+            android:hint="e.g. Dinner at Punjab Grill"
+            android:paddingHorizontal="14dp" android:background="@drawable/bg_input"
+            android:layout_marginBottom="14dp" android:inputType="text"/>
+
+        <!-- Amount + Currency Row -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="14dp">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="2" android:orientation="vertical" android:layout_marginEnd="8dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="AMOUNT *" android:textSize="11sp" android:textStyle="bold"
+                    android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+                <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="₹" android:textSize="18sp" android:textStyle="bold"
+                        android:textColor="#8592A3" android:layout_gravity="center_vertical|start"
+                        android:layout_marginStart="14dp"/>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etAmount"
+                        android:layout_width="match_parent" android:layout_height="54dp"
+                        android:inputType="numberDecimal" android:paddingStart="36dp"
+                        android:paddingEnd="14dp" android:textSize="22sp" android:textStyle="bold"
+                        android:background="@drawable/bg_input" android:hint="0.00"/>
+                </FrameLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="CURRENCY" android:textSize="11sp" android:textStyle="bold"
+                    android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+                <Spinner android:id="@+id/spinnerCurrency"
+                    android:layout_width="match_parent" android:layout_height="54dp"
+                    android:background="@drawable/bg_input" android:paddingHorizontal="12dp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Category + Paid By Row -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="14dp">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="8dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="CATEGORY" android:textSize="11sp" android:textStyle="bold"
+                    android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+                <Spinner android:id="@+id/spinnerCategory"
+                    android:layout_width="match_parent" android:layout_height="50dp"
+                    android:background="@drawable/bg_input" android:paddingHorizontal="12dp"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="PAID BY *" android:textSize="11sp" android:textStyle="bold"
+                    android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+                <Spinner android:id="@+id/spinnerPaidBy"
+                    android:layout_width="match_parent" android:layout_height="50dp"
+                    android:background="@drawable/bg_input" android:paddingHorizontal="12dp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Split Type -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="SPLIT TYPE" android:textSize="11sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+        <Spinner android:id="@+id/spinnerSplitType"
+            android:layout_width="match_parent" android:layout_height="50dp"
+            android:background="@drawable/bg_input" android:paddingHorizontal="12dp"
+            android:layout_marginBottom="14dp"/>
+
+        <!-- Participants -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="PARTICIPANTS *" android:textSize="11sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="8dp"/>
+
+        <LinearLayout android:id="@+id/participantContainer"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_input"
+            android:padding="12dp" android:layout_marginBottom="14dp"/>
+
+        <!-- Notes -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="NOTES" android:textSize="11sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etNotes"
+            android:layout_width="match_parent" android:layout_height="50dp"
+            android:hint="Optional notes..."
+            android:paddingHorizontal="14dp" android:background="@drawable/bg_input"
+            android:layout_marginBottom="14dp"/>
+
+        <!-- Tags -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="TAGS" android:textSize="11sp" android:textStyle="bold"
+            android:textColor="#8592A3" android:letterSpacing="0.05" android:layout_marginBottom="6dp"/>
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etTags"
+            android:layout_width="match_parent" android:layout_height="50dp"
+            android:hint="e.g. trip, weekend (comma separated)"
+            android:paddingHorizontal="14dp" android:background="@drawable/bg_input"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Save Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveExpense"
+            android:layout_width="match_parent" android:layout_height="54dp"
+            android:text="💾 Save Expense" android:textSize="16sp"
+            app:backgroundTint="#1BAB74" app:cornerRadius="14dp"/>
+    </LinearLayout>
+</ScrollView>

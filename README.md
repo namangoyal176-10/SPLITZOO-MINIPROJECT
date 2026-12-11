@@ -7,14 +7,17 @@
 ## Table of Contents
 
 1. [Overview](#overview)
-2. [Key Features](#key-features)
-3. [Tech Stack](#tech-stack)
-4. [Project Structure](#project-structure)
-5. [Architecture & Data Flow](#architecture--data-flow)
-6. [Backend API Reference](#backend-api-reference)
-7. [Setup & Installation](#setup--installation)
-8. [Android Permissions](#android-permissions)
-9. [Future Enhancements](#future-enhancements)
+2. [Problem Statement & Objectives](#problem-statement--objectives)
+3. [Key Features](#key-features)
+4. [System Requirements](#system-requirements)
+5. [Tech Stack](#tech-stack)
+6. [Project Structure](#project-structure)
+7. [Architecture & Data Flow](#architecture--data-flow)
+8. [Core Algorithms](#core-algorithms)
+9. [Backend API Reference](#backend-api-reference)
+10. [Setup & Installation](#setup--installation)
+11. [Android Permissions](#android-permissions)
+12. [Conclusion & Future Enhancements](#conclusion--future-enhancements)
 
 ---
 
@@ -27,6 +30,19 @@ Managing shared expenses during trips, hostel stays, or group outings often lead
 - **Digital Wallet & UPI QR** simulation for tracking credits, debits, and QR-based payments.
 - **Live Currency Converter** powered by `open.er-api.com` with offline fallback rates.
 - **Cloud Sync Backend** built with Express.js and SQLite so expenses and group members stay backed up.
+
+---
+
+## Problem Statement & Objectives
+
+### Problem Statement
+During group trips, shared accommodations, or outings, tracking who paid for what and calculating final settlements manually is error-prone and time-consuming—especially when expenses involve unequal shares, different currencies, or frequent back-and-forth payments.
+
+### Objectives
+- Provide an intuitive Android app for recording shared expenses with multiple split strategies.
+- Automatically simplify mutual debts so users see the minimum net amount owed between any two members.
+- Combine bill scanning, UPI/QR wallet tracking, nearby places, and live currency conversion into a single unified tool.
+- Support offline-first usage with automatic background synchronization to a lightweight Node.js + SQLite backend.
 
 ---
 
@@ -64,6 +80,19 @@ Managing shared expenses during trips, hostel stays, or group outings often lead
 
 ### 6. Nearby Places (`PlacesFragment`)
 - Lists nearby restaurants, cafes, hotels, malls, monuments, and landmarks with ratings, distances, and open status, allowing quick expense association.
+
+---
+
+## System Requirements
+
+### Hardware Requirements
+- **Development Machine:** 8 GB RAM (minimum), 10 GB free disk space, macOS / Windows / Linux.
+- **Target Device:** Android smartphone or emulator running Android 8.0 (API 26) or higher, with camera hardware (optional for receipt scanning).
+
+### Software Requirements
+- **Android Studio** (supporting Android Gradle Plugin `8.3.0`, Kotlin `1.9.22`, JDK 17)
+- **Android SDK:** Compile & Target SDK `34`, Min SDK `26`
+- **Node.js & npm** (for running the Express + SQLite backend)
 
 ---
 
@@ -143,6 +172,22 @@ SplitZoo_Full_App/
 
 ---
 
+## Core Algorithms
+
+### 1. Expense Split & Rounding Correction (`SplitCalculator.calculate`)
+- **Equal:** `each = roundToPaise(total / n)`
+- **Unequal:** Validates `|sum(values) - total| <= 0.01`
+- **Percentage:** Validates `|sum(percentages) - 100.0| <= 0.01`, computes `total * pct / 100.0`
+- **Shares:** Computes `total * share / totalShares`
+- **Paise Remainder Fix:** Any rounding difference `diff = roundToPaise(total - sumCalculated)` is absorbed by the last participant so the split sum always equals `totalAmount`.
+
+### 2. Mutual Debt Simplification (`SplitCalculator.computeNetBalances`)
+1. Iterates through every expense and records raw directed debts `debt[participant][payer] += owedAmount` (skipping when `participant == payer`).
+2. For each unordered member pair `(A, B)`, computes `net = roundToPaise(debt[A][B] - debt[B][A])`.
+3. Emits only the positive net direction (`A -> B` if `net > 0`, or `B -> A` if `net < 0`), eliminating circular/mutual debt clutter.
+
+---
+
 ## Backend API Reference
 
 Base URL (Android Emulator): `http://10.0.2.2:3000/`
@@ -187,7 +232,12 @@ Declared in `app/src/main/AndroidManifest.xml`:
 
 ---
 
-## Future Enhancements
+## Conclusion & Future Enhancements
+
+### Conclusion
+**SplitZoo** demonstrates an end-to-end mobile + backend architecture for group finance management. By pairing offline-first local persistence (`SharedPreferences` + Gson) with a lightweight Express + SQLite sync API, CameraX bill scanning, ZXing UPI QR generation, and live currency conversion, the project delivers a practical, self-contained solution for everyday shared expenses.
+
+### Future Enhancements
 
 - User authentication (JWT / OAuth) for multi-user cloud accounts.
 - OCR integration (e.g., ML Kit) for automatic line-item extraction from scanned receipts.
